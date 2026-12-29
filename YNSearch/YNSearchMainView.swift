@@ -102,7 +102,8 @@ open class YNSearchMainView: UIView {
         self.searchHistoryLabel.font = UIFont.systemFont(ofSize: 13)
         self.searchHistoryLabel.textColor = UIColor.darkGray
         self.addSubview(self.searchHistoryLabel)
-        
+
+        self.redrawSearchHistoryButtons()
     }
     
     open func redrawSearchHistoryButtons() {
@@ -133,9 +134,9 @@ open class YNSearchMainView: UIView {
             ynSearchHistoryButtons.append(view.ynSearchHistoryButton)
             self.addSubview(view)
         }
-        let lastHistoryView = self.ynSearchHistoryViews.last ?? YNSearchHistoryView()
+        let clearHistoryOriginY = self.ynSearchHistoryViews.last?.frame.maxY ?? searchHistoryLabelOriginY
         
-        self.clearHistoryButton = UIButton(frame: CGRect(x: margin, y: lastHistoryView.frame.origin.y + lastHistoryView.frame.height, width: width - (margin * 2), height: 40))
+        self.clearHistoryButton = UIButton(frame: CGRect(x: margin, y: clearHistoryOriginY, width: width - (margin * 2), height: 40))
         self.clearHistoryButton.setTitle("Clear search history", for: .normal)
         self.clearHistoryButton.titleLabel?.font = UIFont.systemFont(ofSize: 13)
         self.clearHistoryButton.setTitleColor(UIColor.darkGray, for: .normal)

@@ -1,4 +1,9 @@
 # Updates
+## [v3.1.1](https://github.com/younatics/YNSearch/releases/tag/3.1.1)
+* Draw the saved search history as soon as the view is created, not only after the first search or cancel
+* Fix the clear button covering the Categories label when there is no history
+* CocoaPods packaging is removed; install with Swift Package Manager (3.1.0 is the last version on CocoaPods trunk)
+
 ## [v3.1.0](https://github.com/younatics/YNSearch/releases/tag/3.1.0)
 * Raise the minimum deployment target to iOS 15.0 (Xcode 26/27 no longer build for iOS 13/14)
 
